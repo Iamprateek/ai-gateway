@@ -7,5 +7,19 @@ services:
       - redis-data:/data
     command: redis-server --save 60 1 --loglevel warning
 
+
+  # ai-gateway:
+  #   build: .  # or your docker image
+  #   ports:
+  #     - "8080:8080"
+  #   environment:
+  #     - OLLAMA_LLAMA3_URL=http://host.docker.internal:11434
+  #     - OLLAMA_QWEN3_URL=http://host.docker.internal:11434
+  #     - OLLAMA_DEEPSEEK_URL=http://host.docker.internal:11434
+  #   depends_on:
+  #     - redis
+
+
+
 volumes:
   redis-data:

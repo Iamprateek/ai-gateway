@@ -1,6 +1,10 @@
 spring:
   application:
     name: ai-gateway
+  config:
+    import:
+      - classpath:routes/routes.yml
+      - classpath:routes/models/models.yml
 
 server:
   port: 8080
