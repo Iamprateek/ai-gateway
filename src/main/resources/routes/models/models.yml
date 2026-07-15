@@ -1,0 +1,51 @@
+gateway:
+  models:
+    - name: llama3.2:3b
+      backend: llama3-2
+      enabled: true
+      maxTokens: 8192
+      contextWindow: 8192
+      size: "2.0 GB"
+    
+      # Costing (fake/demo pricing)
+      pricing:
+        inputCostPerMTok: 0.00075      # $0.00075 per 1M input tokens
+        outputCostPerMTok: 0.001       # $0.001 per 1M output tokens
+    
+      # Latency simulation/hints
+      latency:
+        avgLatencyMs: 250              # Average response time in ms
+        p99LatencyMs: 800              # 99th percentile latency
+        throughput: 500                # Tokens per second
+    
+    - name: qwen3:8b
+      backend: qwen3
+      enabled: true
+      maxTokens: 32768
+      contextWindow: 32768
+      size: "5.2 GB"
+    
+      pricing:
+        inputCostPerMTok: 0.0015
+        outputCostPerMTok: 0.002
+    
+      latency:
+        avgLatencyMs: 350
+        p99LatencyMs: 1200
+        throughput: 400
+
+    - name: deepseek-r1:8b
+      backend: deepseek-r1
+      enabled: false                    # Disabled for testing
+      maxTokens: 32768
+      contextWindow: 32768
+      size: "5.2 GB"
+    
+      pricing:
+        inputCostPerMTok: 0.002
+        outputCostPerMTok: 0.0025
+    
+      latency:
+        avgLatencyMs: 500
+        p99LatencyMs: 1500
+        throughput: 300

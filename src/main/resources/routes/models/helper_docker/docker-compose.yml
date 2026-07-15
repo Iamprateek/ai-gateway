@@ -1,0 +1,32 @@
+services:
+  ollama-1:
+      image: ollama/ollama:latest
+      ports:
+        - "11434:11434"
+      environment:
+        - OLLAMA_HOST=0.0.0.0:11434
+      volumes:
+        - ollama-data-1:/root/.ollama
+
+  ollama-2:
+    image: ollama/ollama:latest
+    ports:
+      - "11435:11434"
+    environment:
+      - OLLAMA_HOST=0.0.0.0:11434
+    volumes:
+      - ollama-data-2:/root/.ollama
+
+  ollama-3:
+    image: ollama/ollama:latest
+    ports:
+      - "11436:11434"
+    environment:
+      - OLLAMA_HOST=0.0.0.0:11434
+    volumes:
+      - ollama-data-3:/root/.ollama
+
+volumes:
+  ollama-data-1:
+  ollama-data-2:
+  ollama-data-3:

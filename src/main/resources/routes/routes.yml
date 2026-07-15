@@ -1,0 +1,16 @@
+gateway:
+  routes:
+    - id: llama3-2
+      url: ${OLLAMA_LLAMA3_URL:http://localhost:11434}
+      model: llama3.2:3b
+      timeout: 60000
+
+    - id: qwen3
+      url: ${OLLAMA_QWEN3_URL:http://localhost:11434}
+      model: qwen3:8b
+      timeout: 60000
+
+    - id: deepseek-r1
+      url: ${OLLAMA_DEEPSEEK_URL:http://localhost:11434}
+      model: deepseek-r1:8b
+      timeout: 60000
